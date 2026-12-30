@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عباد الشمس | المعرض الفني</title>
+<style>
+:root{--card:#ffffff;--ink:#3b280c;--accent:#d97706;--accent-soft:#fef3c7;--muted:#78552b;--border:#fde68a}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#fef3c7 0%,#fffbeb 65%);color:var(--ink);font-family:Arial,"Segoe UI",sans-serif;line-height:1.75}
+.top-bar{position:sticky;top:0;z-index:10;background:rgba(255,251,235,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:12px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.back-btn{text-decoration:none;background:var(--accent);color:#fff;padding:8px 18px;border-radius:30px;font-weight:700;font-size:14px}
+.lang-group{display:flex;gap:8px}
+button{border:1px solid var(--border);background:#fff;color:var(--ink);padding:8px 15px;border-radius:25px;cursor:pointer;font-weight:700}
+button.active,button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+main{width:min(1080px,92%);margin:36px auto}
+.art-card{background:var(--card);border:2px solid var(--border);border-radius:22px;overflow:hidden;box-shadow:0 18px 45px rgba(217,119,6,.12);display:grid;grid-template-columns:minmax(290px,.95fr) 1.05fr}
+.art-image{background:#fef3c7;padding:20px;display:flex;align-items:center;justify-content:center}
+.art-image img{width:100%;max-height:560px;object-fit:contain;border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,.12)}
+.art-content{padding:clamp(24px,4vw,42px)}
+.tag{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:2px}
+h1{font-size:clamp(28px,4vw,42px);margin:8px 0 4px;line-height:1.2}
+.artist{color:var(--muted);font-weight:700;margin:0 0 20px}
+h2{font-size:18px;margin:22px 0 6px;color:var(--accent)}
+.facts{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.fact{background:var(--accent-soft);color:var(--ink);padding:6px 13px;border-radius:20px;font-size:13px;font-weight:700}
+.en{display:none;direction:ltr;text-align:left}
+body.english .ar{display:none}
+body.english .en{display:block}
+body.english{direction:ltr}
+footer{text-align:center;padding:30px 15px;color:var(--muted);font-size:14px}
+@media(max-width:780px){.art-card{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="top-bar">
+  <a href="./index.html" class="back-btn"><span class="ar">← العودة للمعرض</span><span class="en">← Back to Gallery</span></a>
+  <div class="lang-group">
+    <button id="arBtn" class="active" onclick="setLang('ar')">العربية</button>
+    <button id="enBtn" onclick="setLang('en')">English</button>
+  </div>
+</nav>
+<main>
+  <section class="art-card">
+    <div class="art-image"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Vincent_van_Gogh_-_Sunflowers_(1888,_National_Gallery_London).jpg" alt="Sunflowers by Vincent van Gogh" onerror="this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Van_Gogh,_Sunflowers,_1887.jpg'"></div>
+    <div class="art-content">
+      <div class="tag">01 · POST-IMPRESSIONISM</div>
+      <div class="ar">
+        <h1>عباد الشمس</h1>
+        <p class="artist">فنسنت فان جوخ · 1888</p>
+        <h2>عن اللوحة</h2>
+        <p>رسم فان جوخ سلسلة عباد الشمس في آرل بجنوب فرنسا. استخدم درجات الأصفر والذهبي ليمنح الزهور حضورًا مشرقًا. أصبحت الزهور رمزًا للضوء والصداقة والأمل.</p>
+        <h2>قصة اللوحة</h2>
+        <p>كان فان جوخ يستعد لاستقبال صديقه الفنان بول غوغان في منزله الأصفر، فأراد تزيين المكان بلوحات عباد الشمس. تحولت الزهور في أعماله إلى رمز للحياة، رغم الصعوبات التي مر بها الفنان.</p>
+        <div class="facts"><span class="fact">زيت على قماش</span><span class="fact">آرل، فرنسا</span><span class="fact">ألوان دافئة</span></div>
+      </div>
+      <div class="en">
+        <h1>Sunflowers</h1>
+        <p class="artist">Vincent van Gogh · 1888</p>
+        <h2>About the Painting</h2>
+        <p>Van Gogh created his Sunflowers series in Arles, southern France. Vivid yellows and golden tones give the flowers a radiant presence. They became symbols of light, friendship, and hope.</p>
+        <h2>The Story</h2>
+        <p>Van Gogh was preparing to welcome fellow artist Paul Gauguin to his Yellow House. He wanted to decorate the rooms with sunflower paintings. The flowers became a symbol of life during a difficult period.</p>
+        <div class="facts"><span class="fact">Oil on canvas</span><span class="fact">Arles, France</span><span class="fact">Warm palette</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>أستاذة الفنون نسمه طه · Al-Bayan International Educational Schools</footer>
+<script>
+function setLang(l){document.body.classList.toggle('english',l==='en');document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.getElementById('arBtn').classList.toggle('active',l==='ar');document.getElementById('enBtn').classList.toggle('active',l==='en');try{localStorage.setItem('galleryLang',l);}catch(e){}}
+window.addEventListener('DOMContentLoaded',()=>{try{const s=localStorage.getItem('galleryLang');if(s)setLang(s);}catch(e){}});
+</script>
+</body>
+</html>

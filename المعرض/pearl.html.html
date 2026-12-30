@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الفتاة ذات القرط اللؤلؤي | المعرض الفني</title>
+<style>
+:root{--card:#1e293b;--ink:#f8fafc;--accent:#38bdf8;--pearl:#fde047;--muted:#cbd5e1;--border:#334155}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at center,#1e293b 0%,#090d16 100%);color:var(--ink);font-family:Arial,"Segoe UI",sans-serif;line-height:1.75}
+.top-bar{position:sticky;top:0;z-index:10;background:rgba(15,23,42,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:12px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.back-btn{text-decoration:none;background:var(--accent);color:#0f172a;padding:8px 18px;border-radius:30px;font-weight:700;font-size:14px}
+.lang-group{display:flex;gap:8px}
+button{border:1px solid var(--border);background:transparent;color:var(--ink);padding:8px 15px;border-radius:25px;cursor:pointer;font-weight:700}
+button.active,button:hover{background:var(--pearl);color:#0f172a;border-color:var(--pearl)}
+main{width:min(1080px,92%);margin:36px auto}
+.art-card{background:var(--card);border:1px solid var(--border);border-radius:22px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.5);display:grid;grid-template-columns:minmax(290px,.95fr) 1.05fr}
+.art-image{background:#090d16;padding:20px;display:flex;align-items:center;justify-content:center}
+.art-image img{width:100%;max-height:560px;object-fit:contain;border-radius:12px}
+.art-content{padding:clamp(24px,4vw,42px)}
+.tag{color:var(--pearl);font-size:12px;font-weight:800;letter-spacing:2px}
+h1{font-size:clamp(28px,4vw,42px);margin:8px 0 4px;line-height:1.2}
+.artist{color:var(--accent);font-weight:700;margin:0 0 20px}
+h2{font-size:18px;margin:22px 0 6px;color:var(--pearl)}
+.facts{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.fact{background:rgba(56,189,248,.15);color:#bae6fd;padding:6px 13px;border-radius:20px;font-size:13px;border:1px solid rgba(56,189,248,.3)}
+.en{display:none;direction:ltr;text-align:left}
+body.english .ar{display:none}
+body.english .en{display:block}
+body.english{direction:ltr}
+footer{text-align:center;padding:30px 15px;color:var(--muted);font-size:14px}
+@media(max-width:780px){.art-card{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="top-bar">
+  <a href="./index.html" class="back-btn"><span class="ar">← العودة للمعرض</span><span class="en">← Back to Gallery</span></a>
+  <div class="lang-group">
+    <button id="arBtn" class="active" onclick="setLang('ar')">العربية</button>
+    <button id="enBtn" onclick="setLang('en')">English</button>
+  </div>
+</nav>
+<main>
+  <section class="art-card">
+    <div class="art-image"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/1665_Girl_with_a_Pearl_Earring.jpg" alt="Girl with a Pearl Earring by Johannes Vermeer"></div>
+    <div class="art-content">
+      <div class="tag">02 · DUTCH GOLDEN AGE</div>
+      <div class="ar">
+        <h1>الفتاة ذات القرط اللؤلؤي</h1>
+        <p class="artist">يوهانس فيرمير · نحو 1665</p>
+        <h2>عن اللوحة</h2>
+        <p>تصوّر اللوحة فتاة تلتفت نحو المشاهد، مرتدية عمامة زرقاء وصفراء وقرطًا لؤلؤيًا كبيرًا. اشتهر العمل بالإضاءة الناعمة والخلفية الداكنة والتعبير الغامض.</p>
+        <h2>قصة اللوحة</h2>
+        <p>لا نعرف هوية الفتاة أو قصتها الحقيقية. ويُعتقد أن العمل دراسة فنية تُعرف باسم «تروني»، أي تصوير شخصية بتعبير أو زي مميز، وليس بالضرورة صورة لشخص محدد. لذلك بقي سر نظرتها مفتوحًا للخيال.</p>
+        <div class="facts"><span class="fact">زيت على قماش</span><span class="fact">هولندا</span><span class="fact">ضوء وظلال</span></div>
+      </div>
+      <div class="en">
+        <h1>Girl with a Pearl Earring</h1>
+        <p class="artist">Johannes Vermeer · c. 1665</p>
+        <h2>About the Painting</h2>
+        <p>A young woman turns toward the viewer, wearing a blue-and-yellow turban and a large pearl earring. The work is admired for its soft light, dark background, and mysterious expression.</p>
+        <h2>The Story</h2>
+        <p>We do not know the girl's identity or real story. It is thought to be a “tronie,” a study of an expressive character rather than a portrait of a specific person. Her gaze has invited questions for centuries.</p>
+        <div class="facts"><span class="fact">Oil on canvas</span><span class="fact">Netherlands</span><span class="fact">Light and shadow</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>أستاذة الفنون نسمه طه · Al-Bayan International Educational Schools</footer>
+<script>
+function setLang(l){document.body.classList.toggle('english',l==='en');document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.getElementById('arBtn').classList.toggle('active',l==='ar');document.getElementById('enBtn').classList.toggle('active',l==='en');try{localStorage.setItem('galleryLang',l);}catch(e){}}
+window.addEventListener('DOMContentLoaded',()=>{try{const s=localStorage.getItem('galleryLang');if(s)setLang(s);}catch(e){}});
+</script>
+</body>
+</html>

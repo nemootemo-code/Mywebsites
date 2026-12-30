@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sunflowers | حكاية عباد الشمس</title>
+<style>
+:root{--gold:#f4bd24;--yellow:#ffdf55;--orange:#dc7625;--green:#42633c;--deep:#253a28;--cream:#fff8e6;--ink:#302c20}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--cream);
+background:radial-gradient(ellipse at 15% 15%,#f6c83d35,transparent 27%),radial-gradient(ellipse at 88% 75%,#5c7c3b55,transparent 32%),linear-gradient(140deg,#263a28,#53633b 55%,#9c7835);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:repeating-linear-gradient(115deg,transparent 0 7px,#fff2 8px,transparent 9px 18px)}
+.wrap{position:relative;width:min(980px,92%);margin:auto;padding:30px 0 40px}
+header{text-align:center;padding:22px 10px 12px}
+.kicker{direction:ltr;letter-spacing:4px;font-size:.78rem;color:#ffe78a;font-weight:700}
+h1{font-size:clamp(2.2rem,6vw,4.2rem);margin:12px 0 5px;line-height:1.15;color:#fff5ce;text-shadow:0 4px 0 #6a4524,0 8px 24px #17231688}
+h1 span{color:var(--yellow)}
+.subtitle{max-width:680px;margin:14px auto;color:#fff3d5;line-height:1.9}
+.art{position:relative;max-width:800px;height:310px;margin:25px auto 28px;border-radius:22px;overflow:hidden;border:5px solid #d8a746;box-shadow:0 18px 45px #17231666;background:linear-gradient(135deg,#e7b946,#f6d36a 45%,#a6a34c)}
+.art:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(165deg,transparent 0 18px,#fff2 19px 22px,transparent 23px 42px),linear-gradient(90deg,#f4c44a33,#fff2)}
+.vase{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);width:190px;height:140px;background:linear-gradient(90deg,#344f3b,#76904a 48%,#2e4b35);clip-path:polygon(20% 0,80% 0,75% 17%,90% 39%,100% 88%,85% 100%,15% 100%,0 88%,10% 39%,25% 17%);z-index:2;border:2px solid #243b2b}
+.vase:after{content:"SUNFLOWERS";position:absolute;top:60px;left:0;right:0;text-align:center;color:#f6d56a;font-size:13px;font-weight:800;letter-spacing:1px}
+.stem{position:absolute;bottom:130px;left:50%;width:7px;height:120px;background:#345239;transform-origin:bottom;border-radius:5px;z-index:1}
+.flower{position:absolute;bottom:225px;left:50%;width:105px;height:105px;transform:translateX(-50%);z-index:3}
+.petal{position:absolute;left:39px;top:0;width:28px;height:48px;border-radius:60% 60% 45% 45%;background:linear-gradient(#ffe76a,#e69b16);transform-origin:50% 52px;box-shadow:inset 0 -3px 3px #a96813}
+.center{position:absolute;width:48px;height:48px;left:28px;top:28px;border-radius:50%;background:radial-gradient(circle,#5b371c 0 18%,#38271c 19% 55%,#71451e 57%);box-shadow:0 0 0 3px #e7a62c}
+.sideflower{position:absolute;width:80px;height:80px;bottom:177px;z-index:2}
+.sideflower.left{left:calc(50% - 135px);transform:rotate(-22deg) scale(.8)}
+.sideflower.right{left:calc(50% + 53px);transform:rotate(20deg) scale(.76)}
+.sideflower .petal{left:27px;width:24px;height:37px;transform-origin:50% 41px}
+.sideflower .center{left:17px;top:21px;width:42px;height:42px}
+.painting-caption{position:absolute;bottom:12px;right:18px;z-index:4;color:#fff5c8;text-shadow:0 2px 5px #1a281b;font-size:.88rem;font-weight:700}
+.panel{background:#263a28ed;border:1px solid #fff4d04a;border-radius:22px;padding:clamp(20px,4vw,34px);box-shadow:0 16px 42px #17231655}
+.panel h2{margin:0 0 10px;font-size:1.55rem;color:#ffe27b}
+.panel p{line-height:1.95;color:#f5ebd1;margin:8px 0 18px}
+.audio-box{padding:20px;background:#ffffff0b;border:1px solid #fff3d52b;border-radius:16px}
+.upload{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--yellow);color:#2b321f;padding:13px 20px;border-radius:999px;cursor:pointer;font-weight:800;transition:.2s}
+.upload:hover{transform:translateY(-2px);filter:brightness(1.05)}
+input[type=file]{display:none}
+audio{width:100%;margin-top:18px;display:none}
+.status{margin-top:12px;color:#ffe27b;font-size:.92rem;min-height:1.4em;overflow-wrap:anywhere}
+.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.tip{padding:15px;border-radius:14px;background:#ffffff0a;border:1px solid #fff3d526;line-height:1.75;color:#f4ebd2}
+.tip b{display:block;color:#ffe27b;margin-bottom:5px}
+footer{text-align:center;padding:25px 10px 0;color:#f5e6bb;font-size:.88rem}
+@media(max-width:600px){.art{height:250px}.tips{grid-template-columns:1fr}.vase{width:155px;height:120px}.flower{transform:translateX(-50%) scale(.82);bottom:205px}.sideflower.left{left:calc(50% - 115px)}.sideflower.right{left:calc(50% + 35px)}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+<div class="kicker">ART • COLOUR • STORY</div>
+<h1>حكاية <span>عباد الشمس</span></h1>
+<div class="subtitle">دعونا نكتشف القصة التي تختبئ خلف أزهار فان غوخ الذهبية، ونستمع إلى طلابنا وهم يروون حكاية الفن والألوان.</div>
+</header>
+
+<section class="art" aria-label="رسم زخرفي لزهور عباد الشمس في مزهرية">
+  <div class="stem" style="left:43%;height:105px;transform:rotate(-23deg)"></div>
+  <div class="stem" style="left:49%;height:125px;transform:rotate(-7deg)"></div>
+  <div class="stem" style="left:55%;height:118px;transform:rotate(14deg)"></div>
+  <div class="stem" style="left:60%;height:98px;transform:rotate(28deg)"></div>
+  <div class="sideflower left">
+    <div class="petal" style="transform:rotate(0deg)"></div><div class="petal" style="transform:rotate(45deg)"></div><div class="petal" style="transform:rotate(90deg)"></div><div class="petal" style="transform:rotate(135deg)"></div><div class="petal" style="transform:rotate(180deg)"></div><div class="petal" style="transform:rotate(225deg)"></div><div class="petal" style="transform:rotate(270deg)"></div><div class="petal" style="transform:rotate(315deg)"></div><div class="center"></div>
+  </div>
+  <div class="sideflower right">
+    <div class="petal" style="transform:rotate(0deg)"></div><div class="petal" style="transform:rotate(45deg)"></div><div class="petal" style="transform:rotate(90deg)"></div><div class="petal" style="transform:rotate(135deg)"></div><div class="petal" style="transform:rotate(180deg)"></div><div class="petal" style="transform:rotate(225deg)"></div><div class="petal" style="transform:rotate(270deg)"></div><div class="petal" style="transform:rotate(315deg)"></div><div class="center"></div>
+  </div>
+  <div class="flower">
+    <div class="petal" style="transform:rotate(0deg)"></div><div class="petal" style="transform:rotate(30deg)"></div><div class="petal" style="transform:rotate(60deg)"></div><div class="petal" style="transform:rotate(90deg)"></div><div class="petal" style="transform:rotate(120deg)"></div><div class="petal" style="transform:rotate(150deg)"></div><div class="petal" style="transform:rotate(180deg)"></div><div class="petal" style="transform:rotate(210deg)"></div><div class="petal" style="transform:rotate(240deg)"></div><div class="petal" style="transform:rotate(270deg)"></div><div class="petal" style="transform:rotate(300deg)"></div><div class="petal" style="transform:rotate(330deg)"></div><div class="center"></div>
+  </div>
+  <div class="vase"></div>
+  <div class="painting-caption">Inspired by Vincent van Gogh’s Sunflowers</div>
+</section>
+
+<section class="panel">
+<h2>🌻 استمع إلى قصة اللوحة</h2>
+<p>اختاري التسجيل الصوتي الذي أعدّه الطلاب من جهازك، ثم اضغطي على زر التشغيل للاستماع إلى روايتهم. يمكنك استخدام ملفات MP3 أو WAV أو M4A حسب دعم المتصفح.</p>
+<div class="audio-box">
+<label class="upload" for="audioFile">✦ اختيار المقطع الصوتي</label>
+<input id="audioFile" type="file" accept="audio/*">
+<audio id="player" controls preload="metadata"></audio>
+<div class="status" id="status" aria-live="polite">لم يتم اختيار تسجيل بعد.</div>
+</div>
+<div class="tips">
+<div class="tip"><b>🌼 لاحظ الألوان</b>كيف استخدم فان غوخ درجات الأصفر والذهبي؟</div>
+<div class="tip"><b>🎨 اكتشف التفاصيل</b>تأمل شكل الأزهار والمزهرية والملمس.</div>
+<div class="tip"><b>💛 عبّر عن شعورك</b>ما الإحساس الذي تنقله إليك هذه اللوحة؟</div>
+</div>
+</section>
+<footer>حيث تتحول الألوان إلى حكايات ✦ Every flower has a story</footer>
+</main>
+<script>
+const input=document.getElementById('audioFile');
+const player=document.getElementById('player');
+const status=document.getElementById('status');
+let audioURL=null;
+input.addEventListener('change',()=>{
+ const file=input.files&&input.files[0];
+ if(!file)return;
+ if(!file.type.startsWith('audio/')){
+   status.textContent='الملف المختار ليس ملفًا صوتيًا. اختاري ملفًا صوتيًا صالحًا.';
+   player.style.display='none'; return;
+ }
+ if(audioURL)URL.revokeObjectURL(audioURL);
+ audioURL=URL.createObjectURL(file);
+ player.src=audioURL; player.style.display='block'; player.load();
+ status.textContent='تم اختيار التسجيل: '+file.name;
+});
+</script>
+</body>
+</html>

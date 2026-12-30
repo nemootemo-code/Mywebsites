@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ليلة النجوم | المعرض الفني</title>
+<style>
+:root{--card:#1c2541;--ink:#f1f5f9;--star:#facc15;--swirl:#60a5fa;--muted:#cbd5e1;--border:#3a506b}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(160deg,#0b132b 0%,#1c2541 55%,#0f172a 100%);color:var(--ink);font-family:Arial,"Segoe UI",sans-serif;line-height:1.75}
+.top-bar{position:sticky;top:0;z-index:10;background:rgba(11,19,43,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:12px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.back-btn{text-decoration:none;background:var(--star);color:#0b132b;padding:8px 18px;border-radius:30px;font-weight:700;font-size:14px}
+.lang-group{display:flex;gap:8px}
+button{border:1px solid var(--border);background:transparent;color:var(--ink);padding:8px 15px;border-radius:25px;cursor:pointer;font-weight:700}
+button.active,button:hover{background:var(--swirl);color:#0b132b;border-color:var(--swirl)}
+main{width:min(1080px,92%);margin:36px auto}
+.art-card{background:var(--card);border:1px solid var(--border);border-radius:22px;overflow:hidden;box-shadow:0 20px 55px rgba(11,19,43,.7);display:grid;grid-template-columns:minmax(290px,.95fr) 1.05fr}
+.art-image{background:#0b132b;padding:20px;display:flex;align-items:center;justify-content:center}
+.art-image img{width:100%;max-height:560px;object-fit:contain;border-radius:12px;box-shadow:0 0 30px rgba(250,204,21,.15)}
+.art-content{padding:clamp(24px,4vw,42px)}
+.tag{color:var(--star);font-size:12px;font-weight:800;letter-spacing:2px}
+h1{font-size:clamp(28px,4vw,42px);margin:8px 0 4px;line-height:1.2}
+.artist{color:var(--swirl);font-weight:700;margin:0 0 20px}
+h2{font-size:18px;margin:22px 0 6px;color:var(--star)}
+.facts{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.fact{background:rgba(250,204,21,.14);color:#fef08a;padding:6px 13px;border-radius:20px;font-size:13px;border:1px solid rgba(250,204,21,.3)}
+.en{display:none;direction:ltr;text-align:left}
+body.english .ar{display:none}
+body.english .en{display:block}
+body.english{direction:ltr}
+footer{text-align:center;padding:30px 15px;color:var(--muted);font-size:14px}
+@media(max-width:780px){.art-card{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="top-bar">
+  <a href="./index.html" class="back-btn"><span class="ar">← العودة للمعرض</span><span class="en">← Back to Gallery</span></a>
+  <div class="lang-group">
+    <button id="arBtn" class="active" onclick="setLang('ar')">العربية</button>
+    <button id="enBtn" onclick="setLang('en')">English</button>
+  </div>
+</nav>
+<main>
+  <section class="art-card">
+    <div class="art-image"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg" alt="The Starry Night by Vincent van Gogh"></div>
+    <div class="art-content">
+      <div class="tag">03 · POST-IMPRESSIONISM</div>
+      <div class="ar">
+        <h1>ليلة النجوم</h1>
+        <p class="artist">فنسنت فان جوخ · 1889</p>
+        <h2>عن اللوحة</h2>
+        <p>سماء ليلية مليئة بالدوامات والنجوم المتوهجة فوق قرية هادئة. تتباين حركة السماء القوية مع سكون المباني، بينما ترتفع شجرة سرو داكنة في مقدمة المشهد.</p>
+        <h2>قصة اللوحة</h2>
+        <p>أنجز فان جوخ اللوحة أثناء إقامته في مصحة سان ريمي بفرنسا. استلهم المشهد من المنظر الذي كان يراه من نافذته، لكنه أعاد تشكيله بخياله وذاكرته. إنها رؤية شخصية وليست نقلًا حرفيًا للطبيعة.</p>
+        <div class="facts"><span class="fact">زيت على قماش</span><span class="fact">سان ريمي، فرنسا</span><span class="fact">سماء دوّامية</span></div>
+      </div>
+      <div class="en">
+        <h1>The Starry Night</h1>
+        <p class="artist">Vincent van Gogh · 1889</p>
+        <h2>About the Painting</h2>
+        <p>A night sky filled with swirling shapes and glowing stars stretches above a quiet village. The energetic sky contrasts with the still buildings and a dark cypress tree.</p>
+        <h2>The Story</h2>
+        <p>Van Gogh created the painting while staying at the Saint-Rémy asylum in France. Inspired by the view through his window, he reshaped it through imagination and memory. It is a personal vision, not a literal copy of nature.</p>
+        <div class="facts"><span class="fact">Oil on canvas</span><span class="fact">Saint-Rémy, France</span><span class="fact">Swirling sky</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>أستاذة الفنون نسمه طه · Al-Bayan International Educational Schools</footer>
+<script>
+function setLang(l){document.body.classList.toggle('english',l==='en');document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.getElementById('arBtn').classList.toggle('active',l==='ar');document.getElementById('enBtn').classList.toggle('active',l==='en');try{localStorage.setItem('galleryLang',l);}catch(e){}}
+window.addEventListener('DOMContentLoaded',()=>{try{const s=localStorage.getItem('galleryLang');if(s)setLang(s);}catch(e){}});
+</script>
+</body>
+</html>

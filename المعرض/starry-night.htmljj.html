@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Starry Night Story | حكاية ليلة النجوم</title>
+  <style>
+    :root {
+      --night: #07142f;
+      --blue: #102c59;
+      --gold: #ffd76a;
+      --cream: #fff6dd;
+      --muted: #c8d7f1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--cream);
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(255,215,106,.14), transparent 18%),
+        radial-gradient(circle at 82% 28%, rgba(75,133,220,.22), transparent 24%),
+        linear-gradient(145deg, #050b1d 0%, #0b1e42 48%, #132d58 100%);
+      overflow-x: hidden;
+    }
+    .stars, .stars::before, .stars::after {
+      position: fixed; inset: 0; content: ""; pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 12% 20%, #fff 50%, transparent 60%),
+        radial-gradient(2px 2px at 31% 73%, #ffe8a3 50%, transparent 60%),
+        radial-gradient(1.5px 1.5px at 71% 14%, #fff 50%, transparent 60%),
+        radial-gradient(2px 2px at 88% 67%, #fff 50%, transparent 60%),
+        radial-gradient(1px 1px at 58% 44%, #fff 50%, transparent 60%),
+        radial-gradient(2px 2px at 43% 30%, #ffe8a3 50%, transparent 60%);
+      animation: twinkle 5s ease-in-out infinite alternate;
+    }
+    .stars::before { transform: translate(12px, 18px); opacity: .45; animation-delay: 1.4s; }
+    .stars::after { transform: translate(-14px, -8px); opacity: .35; animation-delay: 2.3s; }
+    @keyframes twinkle { from { opacity: .45; } to { opacity: 1; } }
+    .wrap { width: min(940px, 92%); margin: auto; padding: 28px 0 42px; position: relative; }
+    header { text-align: center; padding: 28px 12px 18px; }
+    .moon {
+      width: 76px; height: 76px; margin: 0 auto 18px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff9d6, #ffd65d 62%, #e7a82e);
+      box-shadow: 0 0 25px #ffd65d88, 0 0 70px #ffd65d33;
+      position: relative;
+    }
+    .moon::after { content: ""; position: absolute; width: 70px; height: 70px; border-radius: 50%; background: #0b1e42; top: -8px; right: -12px; }
+    .eyebrow { color: var(--gold); letter-spacing: 3px; font-size: .78rem; direction: ltr; }
+    h1 { margin: 10px 0 8px; font-size: clamp(2rem, 6vw, 3.7rem); line-height: 1.2; }
+    h1 span { color: var(--gold); }
+    .subtitle { color: var(--muted); max-width: 620px; margin: 12px auto 0; line-height: 1.9; }
+    .painting {
+      margin: 24px auto; max-width: 760px; min-height: 210px; border-radius: 22px; overflow: hidden;
+      border: 1px solid #ffffff2b; box-shadow: 0 18px 55px #0006;
+      background: linear-gradient(180deg, #102e62, #244b7d 64%, #09152c);
+      position: relative; display: flex; align-items: center; justify-content: center;
+    }
+    .painting::before {
+      content: ""; position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 78% 23%, #ffe58c 0 17px, #ffd65d55 18px 30px, transparent 31px),
+        radial-gradient(circle at 21% 31%, #ffe58c 0 9px, #ffd65d55 10px 20px, transparent 21px),
+        radial-gradient(ellipse at 48% 47%, #6c9bd0aa 0 8%, transparent 39%),
+        repeating-linear-gradient(165deg, transparent 0 18px, #8bb7e833 20px 24px, transparent 26px 42px);
+      opacity: .9;
+    }
+    .hills { position: absolute; bottom: 0; left: 0; right: 0; height: 42%; background: #07152d; clip-path: polygon(0 68%, 13% 46%, 25% 72%, 39% 38%, 54% 76%, 70% 48%, 83% 66%, 100% 32%, 100% 100%, 0 100%); }
+    .cypress { position: absolute; bottom: 0; right: 14%; width: 65px; height: 85%; background: #071126; clip-path: polygon(50% 0, 64% 18%, 60% 32%, 77% 48%, 68% 62%, 87% 79%, 100% 100%, 0 100%, 15% 76%, 30% 58%, 24% 43%, 40% 27%); opacity: .95; }
+    .painting-label { z-index: 1; text-align: center; padding: 20px; text-shadow: 0 2px 12px #000; }
+    .painting-label strong { display: block; font-size: 1.25rem; }
+    .painting-label small { color: #e7edff; display: block; margin-top: 8px; }
+    .panel {
+      background: #09152bd9; border: 1px solid #ffffff20; border-radius: 22px;
+      padding: clamp(20px, 4vw, 34px); box-shadow: 0 14px 40px #0003; backdrop-filter: blur(8px);
+    }
+    .panel h2 { margin-top: 0; font-size: 1.45rem; }
+    .panel p { color: var(--muted); line-height: 1.9; }
+    .audio-box { background: #ffffff0a; border: 1px solid #ffffff1b; padding: 18px; border-radius: 16px; margin-top: 20px; }
+    label.upload {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      background: var(--gold); color: #17213b; padding: 12px 18px; border-radius: 999px;
+      cursor: pointer; font-weight: 700; transition: transform .2s, filter .2s;
+    }
+    label.upload:hover { transform: translateY(-2px); filter: brightness(1.05); }
+    input[type=file] { display: none; }
+    audio { width: 100%; margin-top: 18px; display: none; }
+    .status { font-size: .9rem; margin-top: 12px; color: var(--gold); min-height: 1.4em; }
+    .tips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+    .tip { background: #ffffff08; border: 1px solid #ffffff14; border-radius: 14px; padding: 14px; color: var(--muted); line-height: 1.7; font-size: .9rem; }
+    .tip b { color: var(--gold); display: block; margin-bottom: 4px; }
+    footer { text-align: center; color: #a9bbd9; font-size: .85rem; padding: 25px 10px 0; }
+    @media (max-width: 600px) { .tips { grid-template-columns: 1fr; } .painting { min-height: 180px; } }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <main class="wrap">
+    <header>
+      <div class="moon" aria-hidden="true"></div>
+      <div class="eyebrow">AN ART STORY EXPERIENCE</div>
+      <h1>حكاية <span>ليلة النجوم</span></h1>
+      <div class="subtitle">رحلة صوتية في عالم الألوان والخيال، يروي فيها طلابنا قصة لوحة فينسنت فان غوخ الشهيرة.</div>
+    </header>
+
+    <section class="painting" aria-label="رسم زخرفي مستوحى من أجواء ليلة النجوم">
+      <div class="cypress"></div><div class="hills"></div>
+      <div class="painting-label">
+        <strong>THE STARRY NIGHT</strong>
+        <small>Vincent van Gogh · 1889</small>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>🎧 استمع إلى قصة اللوحة</h2>
+      <p>اضغط على اختيار الملف الصوتي لإضافة تسجيل الطلاب من جهازك، ثم شغّله من مشغّل الصوت. سيبقى الملف على جهازك فقط، ولن يُرفع إلى الإنترنت.</p>
+      <div class="audio-box">
+        <label class="upload" for="audioFile">✦ اختيار ملف صوتي</label>
+        <input id="audioFile" type="file" accept="audio/*">
+        <audio id="player" controls preload="metadata"></audio>
+        <div class="status" id="status" aria-live="polite">لم يتم اختيار تسجيل بعد.</div>
+      </div>
+      <div class="tips">
+        <div class="tip"><b>✧ استمع</b> ركّز في كلمات الطلاب ووصفهم للوحة.</div>
+        <div class="tip"><b>✧ تخيّل</b> لاحظ كيف تتحول الألوان والخطوط إلى حكاية.</div>
+        <div class="tip"><b>✧ اكتشف</b> فكّر: ما الشعور الذي تنقله إليك اللوحة؟</div>
+      </div>
+    </section>
+    <footer>صُمّمت بحب لعشّاق الفن والقصص ✦ A night of art, imagination & wonder</footer>
+  </main>
+
+  <script>
+    const input = document.getElementById('audioFile');
+    const player = document.getElementById('player');
+    const status = document.getElementById('status');
+    let currentAudioUrl = null;
+
+    input.addEventListener('change', () => {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('audio/')) {
+        status.textContent = 'الملف المختار ليس ملفًا صوتيًا. اختاري ملف MP3 أو WAV أو M4A.';
+        player.style.display = 'none';
+        return;
+      }
+      if (currentAudioUrl) URL.revokeObjectURL(currentAudioUrl);
+      currentAudioUrl = URL.createObjectURL(file);
+      player.src = currentAudioUrl;
+      player.style.display = 'block';
+      player.load();
+      status.textContent = 'تم اختيار: ' + file.name;
+    });
+  </script>
+</body>
+</html>
